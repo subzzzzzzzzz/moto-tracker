@@ -1,0 +1,13 @@
+# Render Blueprint: New > Blueprint > pick this repo and branch.
+services:
+  - type: web
+    name: moto-tracker-server
+    runtime: node
+    plan: free
+    rootDir: server
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm run start:prod
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"

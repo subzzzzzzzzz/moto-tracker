@@ -24,7 +24,7 @@ server copes with 30 riders. Steps are in PRD section 19.
 - [x] Expo React Native app: join, background tracking task, offline queue, live map, rider list, alert log (builds and tests pass; not yet run on a phone)
 - [ ] App running on one Android phone and one iPhone
 - [ ] Phone position on a second phone's map
-- [ ] Server deployed to a free host
+- [ ] Server deployed to a free host (config and steps ready: `render.yaml`, `server/Dockerfile`, `docs/DEPLOY.md`)
 - [ ] Background tracking with the screen locked (20 minutes, then a 2-hour ride with 3 to 5 phones)
 
 ## Run the server
@@ -33,6 +33,7 @@ server copes with 30 riders. Steps are in PRD section 19.
 cd server
 npm install
 npm test          # unit and integration tests
-npm start         # listens on :3000 (PORT to change)
+npm start         # dev run, listens on :3000 (PORT to change)
+npm run build && npm run start:prod   # production run
 npm run sim       # in another terminal: 30 simulated riders for 40 s
 ```

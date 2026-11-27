@@ -5,6 +5,8 @@ import { AlertEngine } from './alertEngine.js';
 import { RideStore } from './rides.js';
 import type { LngLat, Position, Role } from './types.js';
 
+const MAX_RIDES = Number(process.env.MAX_RIDES ?? 20);
+
 export interface Running {
   store: RideStore;
   close(): Promise<void>;
@@ -24,6 +26,8 @@ export async function start(port = Number(process.env.PORT ?? 3000)): Promise<Ru
   app.post('/dev/rides', (req, res) => {
     const { id, route, rules } = req.body as { id?: string; route?: LngLat[]; rules?: object };
     if (!id) return res.status(400).json({ error: 'id required' });
+    // Phase 0 guard: this endpoint is open, so cap how many rides can exist.
+    if (!store.get(id) && store.all().length >= MAX_RIDES) return res.status(429).json({ error: 'too many rides' });
     store.create(id, route ?? [], rules ?? {});
     res.status(201).json({ id });
   });
