@@ -10,7 +10,7 @@ Working name. The product requirements live in the PRD (see `docs/README.md`).
 | Path | What |
 | --- | --- |
 | `server/` | Node, Express, TypeScript, Socket.IO backend and the 30-rider simulator |
-| `app/` | React Native app (not started; see `app/README.md`) |
+| `app/` | Expo React Native test app: join, background tracking, live map (see `app/README.md`) |
 | `docs/` | Pointers to the PRD and decisions |
 
 ## Status: Phase 0 (spike)
@@ -21,8 +21,10 @@ server copes with 30 riders. Steps are in PRD section 19.
 - [x] Server with one ride room, position ingest (sequence numbers, de-duplication, out-of-order safe)
 - [x] Alert rules as tested pure functions (gap, quiet, off route, battery) with cooldowns and role-targeted delivery
 - [x] 30-rider simulator
-- [ ] React Native app on one Android phone and one iPhone
+- [x] Expo React Native app: join, background tracking task, offline queue, live map, rider list, alert log (builds and tests pass; not yet run on a phone)
+- [ ] App running on one Android phone and one iPhone
 - [ ] Phone position on a second phone's map
+- [ ] Server deployed to a free host
 - [ ] Background tracking with the screen locked (20 minutes, then a 2-hour ride with 3 to 5 phones)
 
 ## Run the server

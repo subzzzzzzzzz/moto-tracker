@@ -1,0 +1,41 @@
+{
+  "expo": {
+    "name": "Moto Tracker",
+    "slug": "moto-tracker",
+    "scheme": "mototracker",
+    "version": "0.0.1",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.mototracker.app",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "package": "com.mototracker.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#E6F4FE",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "plugins": [
+      [
+        "expo-location",
+        {
+          "isIosBackgroundLocationEnabled": true,
+          "isAndroidBackgroundLocationEnabled": true,
+          "isAndroidForegroundServiceEnabled": true,
+          "locationWhenInUsePermission": "Moto Tracker shows your position to your riding group while you are on a ride.",
+          "locationAlwaysAndWhenInUsePermission": "Moto Tracker keeps sharing your position with your riding group while the screen is locked, only during a ride you joined."
+        }
+      ],
+      "@maplibre/maplibre-react-native"
+    ]
+  }
+}
